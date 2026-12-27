@@ -1,0 +1,1033 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEEPAK RAJ — Hair &amp; Makeup</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            peach: '#F6A783',
+            terracotta: '#D9825B',
+            pricing: '#E4885A',
+            blush: '#FBF4F2',
+            cardgrey: '#F3F2F2',
+            ink: '#2B2B3A',
+            footerbg: '#1C1C1C',
+            borderlight: '#E7E1DE',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Open Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #2B2B3A;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 64% 58% at 50% 24%, #FFFFFF 36%, rgba(255, 255, 255, 0) 78%),
+        radial-gradient(ellipse 115% 88% at 50% 100%, #F6A783 0%, #F8B99B 45%, #FDECE4 82%, #FFFFFF 100%);
+    }
+
+    .hero-portrait-mask {
+      -webkit-mask-image:
+        radial-gradient(ellipse 66% 74% at 50% 52%, #000000 56%, rgba(0, 0, 0, 0.85) 72%, rgba(0, 0, 0, 0) 97%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 8%, #000000 18%, #000000 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 66% 74% at 50% 52%, #000000 56%, rgba(0, 0, 0, 0.85) 72%, rgba(0, 0, 0, 0) 97%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 8%, #000000 18%, #000000 100%);
+      mask-composite: intersect;
+    }
+
+    .btn-terracotta {
+      background: linear-gradient(135deg, #D9825B 0%, #E4885A 100%);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-terracotta:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .glass-stat-card {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .pricing-row {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .pricing-row.is-active {
+      background-color: #E4885A;
+      color: #FFFFFF;
+      border-color: #E4885A;
+    }
+    .pricing-row.is-active .pricing-muted {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .pricing-row.is-active .pricing-floating-card {
+      opacity: 1;
+      transform: translateY(-50%) rotate(-6deg) scale(1);
+      pointer-events: auto;
+    }
+    .pricing-floating-card {
+      opacity: 0;
+      transform: translateY(-50%) rotate(-2deg) scale(0.92);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .faq-item.is-open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-subtle {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-enter {
+      animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-enter-delay {
+      animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+
+    .reveal-up.is-visible {
+      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .reveal-delay-1.is-visible { animation-delay: 0.08s; }
+    .reveal-delay-2.is-visible { animation-delay: 0.16s; }
+    .reveal-delay-3.is-visible { animation-delay: 0.24s; }
+
+    .card-hover-lift {
+      transition: transform 0.28s ease;
+    }
+    .card-hover-lift:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-peach/30 selection:text-ink">
+
+  <div class="w-full bg-white">
+
+    <!-- ==================== 01. HERO (720px high) ==================== -->
+    <header id="home" class="hero-bg relative h-[720px] w-full overflow-hidden">
+      <!-- Top Centered Navbar -->
+      <nav aria-label="Primary Navigation" class="relative z-30 max-w-[1100px] mx-auto pt-6 px-4 flex items-center justify-center gap-3">
+        <!-- Left Pill -->
+        <div class="bg-white/95 border border-borderlight rounded-full px-6 py-2.5 flex items-center gap-7 text-[13px] font-medium text-ink">
+          <a href="#home" class="hover:text-terracotta transition-colors">Home</a>
+          <a href="#about" class="hover:text-terracotta transition-colors">About</a>
+          <div class="relative group">
+            <a href="#services" class="inline-flex items-center gap-1 hover:text-terracotta transition-colors">
+              <span>Services</span>
+              <span class="text-[11px] leading-none">▾</span>
+            </a>
+            <div class="hidden group-hover:block absolute left-0 top-full pt-2 w-44 z-40">
+              <div class="bg-white border border-borderlight rounded-xl py-2 text-[13px]">
+                <a href="#services" class="block px-4 py-1.5 hover:bg-blush hover:text-terracotta">Bridal Makeup</a>
+                <a href="#services" class="block px-4 py-1.5 hover:bg-blush hover:text-terracotta">Signature Hair Styling</a>
+                <a href="#services" class="block px-4 py-1.5 hover:bg-blush hover:text-terracotta">Party &amp; Editorial Glam</a>
+                <a href="#pricing" class="block px-4 py-1.5 hover:bg-blush hover:text-terracotta">Pricing Plan</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Round Peach DR Logo -->
+        <a href="#home" aria-label="Deepak Raj Home" class="w-11 h-11 rounded-full bg-peach border border-white/80 flex items-center justify-center text-white font-serif font-semibold text-[15px] tracking-wide shrink-0">
+          DR
+        </a>
+
+        <!-- Right Pill -->
+        <div class="bg-white/95 border border-borderlight rounded-full px-6 py-2.5 flex items-center gap-7 text-[13px] font-medium text-ink">
+          <a href="#footer-contact" class="hover:text-terracotta transition-colors">Contact</a>
+          <a href="#gallery" class="hover:text-terracotta transition-colors">Blog</a>
+          <a href="#faq" class="hover:text-terracotta transition-colors">FAQ</a>
+        </div>
+      </nav>
+
+      <!-- Huge Peach Serif Brand Name -->
+      <div class="hero-enter relative z-10 max-w-[1100px] mx-auto px-4 pt-6 text-center select-none pointer-events-none">
+        <h1 class="font-display font-semibold text-peach text-[122px] leading-[0.86] tracking-[0.02em] uppercase">
+          DEEPAK RAJ
+        </h1>
+        <p class="mt-2 font-display text-terracotta text-[16px] tracking-[0.46em] uppercase font-semibold">
+          HAIR &amp; MAKEUP
+        </p>
+      </div>
+
+      <!-- Center Cutout Portrait Overlapping in Front of Big Text -->
+      <div class="hero-enter-delay absolute inset-x-0 bottom-0 z-20 flex justify-center pointer-events-none">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyXH2urB38fwoYc2MZ7p1cACVULsiIspou_yEPMkBnAx-0TVhTzT9JPTdOwQ6tdYvp9nQw68DncyQlId-v8t8RxtNijDWs8Uz7YzmD4DBNUI9_SN501umw68daUSoy9co48O--niD20anE6ssOUR9YenYDn6qlJNle-n-G_7RAsOVyVJZXFAmY6z0ZPwsZNOEgIsZvAGSUJHGH-M3CtgI99ashX1fdmXzRh-OpxMHMMm_sKy6ul0N7rsRhBkkDow" alt="Dewy pink makeup and loose updo portrait by Deepak Raj" class="hero-portrait-mask w-[440px] h-[545px] object-cover object-top" data-stitch-original-src="41ad76755d45b029===../../images/luminance_hero_woman.jpg">
+      </div>
+
+      <!-- Bottom Content Row (1100px centered): Glass Cards + CTA -->
+      <div class="hero-enter-delay absolute inset-x-0 bottom-9 z-30 max-w-[1100px] mx-auto px-4 flex items-end justify-between pointer-events-none">
+        <!-- Bottom Left Glass Card -->
+        <div class="glass-stat-card float-subtle pointer-events-auto w-[270px] rounded-xl p-5 relative">
+          <a href="#testimonials" aria-label="Read client stories" class="absolute top-4 right-4 w-7 h-7 rounded-full border border-ink/15 bg-white/70 flex items-center justify-center text-ink hover:bg-terracotta hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[15px]">north_east</span>
+          </a>
+          <p class="font-serif text-[34px] leading-none font-semibold text-terracotta tabular-nums">1500+</p>
+          <p class="mt-2.5 text-[13px] leading-[1.45] text-ink/85">
+            Helping Clients Feel Radiant, Confident, and Camera-Ready.
+          </p>
+          <div class="mt-4 flex items-center -space-x-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrACijs8573QijsM9gC5lAhPM93EZs97BYGRPa3mr1nv6G2n1odeYNhBYTy-dAWlhGS21PmloQ3O9FQH7WIRhzdkHHlyRBloOf-CVL1Av_HiNcMhTmFrqTXH3Tf37jeZ3xPTvGDJF9kO7nCp97h6nkZQr5RjQSfwxIKf-2Y7L7xCAylYTh32e7ELqvHPpinPfKOxxede9EHi5WzfhKLtDEAABBJmmc_kL4fhwJTQzzJRlMvAocJ5P7WD9fnGtA" alt="Client portrait" class="w-8 h-8 rounded-full object-cover border-2 border-white" data-stitch-original-src="335c553f32f38285===../../images/luminance_avatar_1.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuZm9Qx9hjkWCorKBhgzqAt2jUWNW00D_jF69fxpn-X6XDJGm56IqVNyN9F3ueuebfgxoLNAMU6wlaftpWobbNEi3EbOn80W_IRBTzUOcYsbRqJIeyiuTbE4ojMNqV-vrqOyrOnZfifctY-EwVkquaR9V95p2QIka4n160Tgl6izOg8ZXc4Kq8JleinAVuapTbSTK9sBlIIQ7yiwzYx0-b_aQVE0PBW5iBWiL9FybRWymw3ZB6hRho0C290JU" alt="Client portrait" class="w-8 h-8 rounded-full object-cover border-2 border-white" data-stitch-original-src="48359a88200efde3===../../images/luminance_avatar_2.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBF0TFmtHkg84ecoINdTIwow1cNAHMOXJfAL13CQoISBtqYGWdD0IjviOSk-yTLu4fxYyaHfFzb6ahbf8GVW6-eQlYmmRcialk7XzIbB8EiwNa9y2BM4zF1ZE_qBYb-WnFo02kXLZRq1ABaLpjGd83OLUJ8GazIF8im2UyyX0NXP5yVTNzHcZnVwlCdjJnl0hjPcIOasrtpK0lUpnlvZbZvNa6_tv1M26JerWTiMm9JQKfyT0cRfIIx53blU_4" alt="Client portrait" class="w-8 h-8 rounded-full object-cover border-2 border-white" data-stitch-original-src="274fe2404149b660===../../images/luminance_avatar_3.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBF-zSl_u8meWLJJZYDGv9ZiP_kDh9G_r8A4IwEMAWt1wI8zr0V7k1LPoMl8NnC-AmOELU-WpB1fmGnlAhkZAVWg7e69IWJDwqIbTsTrm81STVKwbYQvJA7fQa1-9twP1-4ohz_JzWbCtOhBs_3_XCyFIfrzTcQ6QA8wc8RoyvlbN-ok6ClKSdteL6QxY4qGTclghap4_x5oACe2VT0A87WAddz5fS4lhFVgyR-PV9IlSood5uKv7UQpmR9nP0" alt="Client portrait" class="w-8 h-8 rounded-full object-cover border-2 border-white" data-stitch-original-src="d2b50e9d883c0ca1===../../images/luminance_avatar_4.jpg">
+          </div>
+        </div>
+
+        <!-- Bottom Right CTA + Glass Card -->
+        <div class="flex flex-col items-end gap-3.5 pointer-events-auto">
+          <a href="#services" class="btn-terracotta inline-flex items-center gap-3 rounded-lg pl-5 pr-2 py-2 text-white text-[13px] font-semibold">
+            <span>Get Started Now</span>
+            <span class="w-7 h-7 rounded-md bg-white text-terracotta flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </span>
+          </a>
+
+          <div class="glass-stat-card w-[285px] rounded-xl p-5">
+            <div class="flex items-center justify-between">
+              <p class="font-serif text-[34px] leading-none font-semibold text-terracotta tabular-nums">200+</p>
+              <div class="flex items-center -space-x-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBF-zSl_u8meWLJJZYDGv9ZiP_kDh9G_r8A4IwEMAWt1wI8zr0V7k1LPoMl8NnC-AmOELU-WpB1fmGnlAhkZAVWg7e69IWJDwqIbTsTrm81STVKwbYQvJA7fQa1-9twP1-4ohz_JzWbCtOhBs_3_XCyFIfrzTcQ6QA8wc8RoyvlbN-ok6ClKSdteL6QxY4qGTclghap4_x5oACe2VT0A87WAddz5fS4lhFVgyR-PV9IlSood5uKv7UQpmR9nP0" alt="Client portrait" class="w-7 h-7 rounded-full object-cover border-2 border-white" data-stitch-original-src="d2b50e9d883c0ca1===../../images/luminance_avatar_4.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBF0TFmtHkg84ecoINdTIwow1cNAHMOXJfAL13CQoISBtqYGWdD0IjviOSk-yTLu4fxYyaHfFzb6ahbf8GVW6-eQlYmmRcialk7XzIbB8EiwNa9y2BM4zF1ZE_qBYb-WnFo02kXLZRq1ABaLpjGd83OLUJ8GazIF8im2UyyX0NXP5yVTNzHcZnVwlCdjJnl0hjPcIOasrtpK0lUpnlvZbZvNa6_tv1M26JerWTiMm9JQKfyT0cRfIIx53blU_4" alt="Client portrait" class="w-7 h-7 rounded-full object-cover border-2 border-white" data-stitch-original-src="274fe2404149b660===../../images/luminance_avatar_3.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuZm9Qx9hjkWCorKBhgzqAt2jUWNW00D_jF69fxpn-X6XDJGm56IqVNyN9F3ueuebfgxoLNAMU6wlaftpWobbNEi3EbOn80W_IRBTzUOcYsbRqJIeyiuTbE4ojMNqV-vrqOyrOnZfifctY-EwVkquaR9V95p2QIka4n160Tgl6izOg8ZXc4Kq8JleinAVuapTbSTK9sBlIIQ7yiwzYx0-b_aQVE0PBW5iBWiL9FybRWymw3ZB6hRho0C290JU" alt="Client portrait" class="w-7 h-7 rounded-full object-cover border-2 border-white" data-stitch-original-src="48359a88200efde3===../../images/luminance_avatar_2.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrACijs8573QijsM9gC5lAhPM93EZs97BYGRPa3mr1nv6G2n1odeYNhBYTy-dAWlhGS21PmloQ3O9FQH7WIRhzdkHHlyRBloOf-CVL1Av_HiNcMhTmFrqTXH3Tf37jeZ3xPTvGDJF9kO7nCp97h6nkZQr5RjQSfwxIKf-2Y7L7xCAylYTh32e7ELqvHPpinPfKOxxede9EHi5WzfhKLtDEAABBJmmc_kL4fhwJTQzzJRlMvAocJ5P7WD9fnGtA" alt="Client portrait" class="w-7 h-7 rounded-full object-cover border-2 border-white" data-stitch-original-src="335c553f32f38285===../../images/luminance_avatar_1.jpg">
+              </div>
+            </div>
+            <p class="mt-2.5 text-[13px] leading-[1.45] text-ink/85">
+              Expertly Completed Bridal &amp; Editorial Looks for Happy Clients
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 02. ABOUT (White) ==================== -->
+    <section id="about" class="bg-white py-24">
+      <div class="max-w-[1100px] mx-auto px-4">
+        <!-- Top Right-Offset Large Serif Paragraph -->
+        <div class="grid grid-cols-12 gap-8 items-start reveal-up">
+          <div class="col-span-3 pt-2">
+            <span class="inline-flex items-center gap-2 bg-white border border-borderlight rounded-full px-4 py-1.5 font-serif text-[12px] uppercase tracking-[0.14em] text-ink">
+              <span class="text-terracotta text-[11px]">★</span>
+              <span>About Studio</span>
+            </span>
+          </div>
+          <div class="col-span-9">
+            <h2 class="font-serif text-[38px] leading-[1.24] font-normal text-ink text-balance">
+              Your signature transformation starts right here with bespoke bridal artistry, luxury hairstyling, and an effortless studio experience.
+            </h2>
+          </div>
+        </div>
+
+        <!-- Bottom 3-Part Row: Button | Photo Collage | Stats Card -->
+        <div class="mt-12 grid grid-cols-12 gap-6 items-stretch">
+          <!-- Left: Discover More -->
+          <div class="col-span-3 flex flex-col justify-between reveal-up">
+            <div>
+              <a href="#process" class="btn-terracotta inline-flex items-center gap-3 rounded-lg pl-5 pr-2 py-2 text-white text-[13px] font-semibold">
+                <span>Discover More</span>
+                <span class="w-7 h-7 rounded-md bg-white text-terracotta flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </span>
+              </a>
+            </div>
+            <p class="text-[13px] leading-[1.6] text-ink/70 mt-8">
+              Tailored bridal artistry, luminous skin prep, and signature hairstyling crafted for timeless radiance.
+            </p>
+          </div>
+
+          <!-- Middle: Photo Collage (1 Large + 2 Small + Round Play Button) -->
+          <div class="col-span-5 relative grid grid-cols-12 gap-3 h-[300px] reveal-up reveal-delay-1">
+            <div class="col-span-7 h-full overflow-hidden rounded-xl border border-borderlight">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwe8IeZtcF7kyJU-llZf_ks0aEhmpRTnXnenGobgyZzeacK4DT64Wsa_XGofSTWdIS51kflC4EW-07asQJEPZrQdMo49VZpKb1SEeiysbiohewkly-zf-aMxzG36hDm443Eud8TMBAuUjOLQ-_oYs9E5U9OTb_9nPC3HPUAy6AqtWnNiV96UlcQlZ2lKG4DmdYMJQgISxicW0LIiqDxUFdG-p6Llj8r0EUykYgIKrptzXu_7Icm2lZ8VqV-fQ" alt="Deepak Raj luxury hair and makeup studio" class="w-full h-full object-cover" data-stitch-original-src="0e0185ec41b37881===../../images/pro_hm_about_studio.jpg">
+            </div>
+            <div class="col-span-5 grid grid-rows-2 gap-3 h-full">
+              <div class="overflow-hidden rounded-xl border border-borderlight">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5gC4K8IAubH713CDZMvrHXoBDWUkfOymxTzzpQXowhy5LT1RRlbBNHMkpnxlZj7UwbpAS5W8GqiztUeb6mOT1fv5gznKjTaC8lp9uWT8eiOl1r95OmlseJlYauKZBO6uijgYWQxUpjMZHQc0vDhNqGx-wF35fU-zAYd9Dg-NvkLemZ9poXzrftA_SejhbOggsQzfF0CEzY5mReyBtq5Z_gl0VrgM69rZu0fNtYWX4gNURMiyF_di4xso8jXdK" alt="Luminous peach blush makeup application" class="w-full h-full object-cover" data-stitch-original-src="3cf91f98ec73d7c5===../../images/pro_hm_about_makeup.jpg">
+              </div>
+              <div class="overflow-hidden rounded-xl border border-borderlight">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYThF_GhZNtjAMkmcnOFpL8x2uANEstPz1Itl67SwqN4WTXu-vFLFmCgVAcw9JD5pjHuxObSkdG29TV0HOoQl9AMrF51Gr1KwOTTW1tSTvyS7tEXvrBBAHjQDz2KYiKFq8JG0AvbF97_qhl1MHeS1yKjaYwdK1xbyC-gidmOtd4p5rOMxQb6yRZDQFyjF1qYvhaE8kcW8rW4OzfYZ0m4ESJPq0m4MDacpxgTmrkD3n85jstSylweBkDarMe4s" alt="Luxury makeup brushes and hairstyling tools" class="w-full h-full object-cover" data-stitch-original-src="9b57ce716a3fdfca===../../images/pro_hm_about_tools.jpg">
+              </div>
+            </div>
+            <!-- Center Play Button -->
+            <button type="button" id="openVideoBtn" aria-label="Play studio film" class="absolute left-[54%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white border border-borderlight text-terracotta flex items-center justify-center hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+            </button>
+          </div>
+
+          <!-- Right: Bordered Card with Description & 2 Split Stats -->
+          <div class="col-span-4 rounded-xl border border-borderlight bg-white p-7 flex flex-col justify-between reveal-up reveal-delay-2">
+            <p class="text-[14px] leading-[1.65] text-ink/80">
+              Enjoy personalized hair and makeup services tailored to enhance your natural features, hold all day, and photograph timelessly.
+            </p>
+            <div class="mt-6 pt-6 border-t border-borderlight grid grid-cols-2 gap-5 relative">
+              <div class="pr-3 border-r border-borderlight">
+                <p class="font-serif text-[32px] leading-none font-semibold text-ink tabular-nums">12+ Yrs</p>
+                <p class="mt-2 text-[12px] leading-[1.45] text-ink/70">Master Artistry &amp; Bridal Experience</p>
+              </div>
+              <div class="pl-1">
+                <p class="font-serif text-[32px] leading-none font-semibold text-ink tabular-nums">98%</p>
+                <p class="mt-2 text-[12px] leading-[1.45] text-ink/70">Our happy Clients worldwide</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. WORKING PROCESS (White) ==================== -->
+    <section id="process" class="bg-white py-20">
+      <div class="max-w-[1100px] mx-auto px-4">
+        <div class="text-center max-w-[620px] mx-auto reveal-up">
+          <span class="inline-flex items-center gap-2 bg-white border border-borderlight rounded-full px-4 py-1.5 font-serif text-[12px] uppercase tracking-[0.14em] text-ink">
+            <span class="text-terracotta text-[11px]">★</span>
+            <span>Working Process</span>
+          </span>
+          <h2 class="mt-4 font-serif text-[42px] leading-[1.18] font-medium text-ink text-balance">
+            A mindful approach to timeless beauty
+          </h2>
+        </div>
+
+        <!-- 4 Columns x 2 Rows Equal Cells, 12px Gap -->
+        <div class="mt-12 grid grid-cols-4 gap-3 reveal-up reveal-delay-1">
+          <!-- Row 1, Col 1: STEP -01 -->
+          <div class="h-[255px] rounded-xl bg-cardgrey border border-borderlight p-6 flex flex-col justify-between card-hover-lift">
+            <span class="text-[12px] font-semibold tracking-[0.08em] text-ink/65 uppercase tabular-nums">(STEP -01)</span>
+            <div>
+              <h3 class="font-serif text-[22px] font-medium text-ink">Consult &amp; Style</h3>
+              <p class="mt-2 text-[13px] leading-[1.5] text-ink/75">
+                Personalized consultation to understand your outfit, features, and vision
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 1, Col 2: Skin Prep Photo -->
+          <div class="h-[255px] rounded-xl overflow-hidden border border-borderlight card-hover-lift">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBV9b9ANSn-gjmhNh57BIZdDZs93jY97NyzHpPkzDEN8F1TNywDFxn3GQURvmN3EBy6R90TXdTm4HSkNsaYWc4B4JpuGn6pdXbKqrHi85ml37xKKwEo-2JCYQAsP6xETuHWCmVGpOLA1ILpCpNGAzCt1VRwRo20SnVL3-s8e7jU2AHf1l-z3Rk6-2m2oP9vMFoQyuaSbj3xs5YAsWRro03eLrrQ7mamJrpPMJ3GFOUUcff1yazjnZRCy73_g_V7wswV-Q" alt="Luminous bridal skin prep" class="w-full h-full object-cover" data-stitch-original-src="2589efde25687495===../../images/pro_hm_process_skinprep.jpg">
+          </div>
+
+          <!-- Row 1, Col 3: STEP -03 -->
+          <div class="h-[255px] rounded-xl bg-cardgrey border border-borderlight p-6 flex flex-col justify-between card-hover-lift">
+            <span class="text-[12px] font-semibold tracking-[0.08em] text-ink/65 uppercase tabular-nums">(STEP -03)</span>
+            <div>
+              <h3 class="font-serif text-[22px] font-medium text-ink">Artistry &amp; Hair</h3>
+              <p class="mt-2 text-[13px] leading-[1.5] text-ink/75">
+                Bespoke complexion work, eye definition, and sculpted hairstyling
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 1, Col 4: Smiling Woman Photo -->
+          <div class="h-[255px] rounded-xl overflow-hidden border border-borderlight card-hover-lift">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDE1mBGrn_jIY_-1cLssZ2vCQed_h5mZiLJCUj_GQym9oxG9WnssX4MqI4GlC7iDLfBEnorOi_VMpqm7jhg_kNvuVCwfTvS2W44bJAKeOmTxY7HkdWKcKHt1N4uO6t6ztoIMDrAX7iLTPJKJ-9iYAQWScDYX9vyFYHQnJ4wNE7NOmpDmkuZBu4ZzKFkIG7X_I6JouubC2wEX-mVLOJmBi_q-JHJztyls7IpIkO1LBe0HB_088QI_i1p-ZXsSsuikNGbBA" alt="Radiant smiling client" class="w-full h-full object-cover object-top" data-stitch-original-src="9ecda1a213e99efb===../../images/luminance_process_smile.jpg">
+          </div>
+
+          <!-- Row 2, Col 1: Consultation Photo -->
+          <div class="h-[255px] rounded-xl overflow-hidden border border-borderlight card-hover-lift">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5OJ2Kwmoec-0Ba1SUR8uDUuKEd2rM79H1_uPa2-TQAyj3wvLt6AKmAQ8fWfRv2vnf4_kv1zmxjk3su5m19u3Mw2kMGUXhbx7NaWIvz4Zob38cusYdRCkFBNpEqqcVXe8PHfnD4zMblhF1W2BXWKfF0IOeu4pNaed8GjWUEG1kaZwIvKbrE4ewS3okoWYRqTNVWLjwE4qP1cqqvQyucKqrL-QxILjg2P3wl4Am5raoDIM72Dq-Tbc9xqI3J7W-IPciEY9q" alt="One-on-one beauty consultation" class="w-full h-full object-cover" data-stitch-original-src="13b22c4bdf7ee39d===../../images/luminance_process_consult.jpg">
+          </div>
+
+          <!-- Row 2, Col 2: STEP -02 -->
+          <div class="h-[255px] rounded-xl bg-cardgrey border border-borderlight p-6 flex flex-col justify-between card-hover-lift">
+            <span class="text-[12px] font-semibold tracking-[0.08em] text-ink/65 uppercase tabular-nums">(STEP -02)</span>
+            <div>
+              <h3 class="font-serif text-[22px] font-medium text-ink">Skin Prep &amp; Prime</h3>
+              <p class="mt-2 text-[13px] leading-[1.5] text-ink/75">
+                Luminous hydration and barrier priming for a seamless, long-wear base
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 2, Col 3: Hairstyling Photo -->
+          <div class="h-[255px] rounded-xl overflow-hidden border border-borderlight card-hover-lift">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdfv51Muc7g4e96sH3OlqOXjRQjpkL_os0ahmJfIzOdiJ1lr99aJgQt4wdFAVBoHCb7YQg8rcMIkkajebxI29ExtBjjn9zs71Lja4ttoUwjrCeHLpQGVDpml48apAbipz04_-B1FW980ZUyRXk2ZinUvH-o6Khit9-4G5q1dx-NjkrRRNp4dd1LEFn1tKvM2dZbUDsV6M-rM1a5UOhs7EHD2bvEW9RRB-WLlBQ2o0fFpsyYzlox8sQJHsq-GkXneUgSFo" alt="Bridal hairstyling updo with pearl pins" class="w-full h-full object-cover" data-stitch-original-src="6ce3966efbeee78d===../../images/pro_hm_process_hairstyle.jpg">
+          </div>
+
+          <!-- Row 2, Col 4: STEP -04 -->
+          <div class="h-[255px] rounded-xl bg-cardgrey border border-borderlight p-6 flex flex-col justify-between card-hover-lift">
+            <span class="text-[12px] font-semibold tracking-[0.08em] text-ink/65 uppercase tabular-nums">(STEP -04)</span>
+            <div>
+              <h3 class="font-serif text-[22px] font-medium text-ink">Set &amp; Glow</h3>
+              <p class="mt-2 text-[13px] leading-[1.5] text-ink/75">
+                Final gloss, veil or pin placement, and camera-ready finishing touches
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. SERVICES (Blush Background) ==================== -->
+    <section id="services" class="bg-blush py-24">
+      <div class="max-w-[1100px] mx-auto px-4">
+        <div class="text-center max-w-[650px] mx-auto reveal-up">
+          <span class="inline-flex items-center gap-2 bg-white border border-borderlight rounded-full px-4 py-1.5 font-serif text-[12px] uppercase tracking-[0.14em] text-ink">
+            <span class="text-terracotta text-[11px]">★</span>
+            <span>Our Services</span>
+          </span>
+          <h2 class="mt-4 font-serif text-[42px] leading-[1.18] font-medium text-ink text-balance">
+            Luxury Bridal Hair &amp; Makeup Experience
+          </h2>
+        </div>
+
+        <!-- 3 Stacked Cards (55% Photo Left, 45% Grey Panel Right) -->
+        <div class="mt-12 flex flex-col gap-6">
+          <!-- Card 1: Bridal Makeup -->
+          <article class="reveal-up card-hover-lift rounded-xl border border-white bg-white p-2.5 grid grid-cols-12 gap-2.5 items-stretch">
+            <div class="col-span-7 overflow-hidden rounded-lg h-[360px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5Tx4fRoxzi1R3BPd7O9P25vq-4nW16b8Ki3ZAA8XEYBCYCHi7RIO1EvhRh2ll--B2Ih4Pq_hoRQNKxns0HQ7CXed345NfxFp4W_XWG64z0Lq-TUbKeP4eZYTt25LaewnsasuiMN_WSahk63f5-9yZoxyQtQIksvanrzf8mdaEu12KHxNoBhIQYNxTZqPSPd426OZfjws_0AzD-T6Scasy9Uw7eaITRUvdWiSr15RugbsuCSKrZaX4TmB9RXBWQAw" alt="Bridal Makeup artistry session" class="w-full h-full object-cover" data-stitch-original-src="54ffc1c9a4a3c1b3===../../images/pro_hm_service_bridal.jpg">
+            </div>
+            <div class="col-span-5 rounded-lg bg-cardgrey p-7 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[28px] font-medium text-ink">Bridal Makeup</h3>
+                <p class="mt-2.5 text-[13.5px] leading-[1.6] text-ink/75">
+                  Bespoke bridal looks crafted with luminous skin prep, soft dimension, and long-wear artistry designed to shine in person and on camera.
+                </p>
+                <div class="mt-5 pt-4 border-t border-borderlight">
+                  <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-ink/75 mb-3">Core Features</p>
+                  <div class="grid grid-cols-2 gap-y-2 gap-x-3 text-[13px] text-ink">
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> HD &amp; Airbrush Base</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Custom Lashes</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Draping &amp; Veil Pin</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Touch-Up Kit</span>
+                  </div>
+                </div>
+              </div>
+              <a href="#pricing" class="mt-5 pt-4 border-t border-borderlight flex items-center gap-3 group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5gC4K8IAubH713CDZMvrHXoBDWUkfOymxTzzpQXowhy5LT1RRlbBNHMkpnxlZj7UwbpAS5W8GqiztUeb6mOT1fv5gznKjTaC8lp9uWT8eiOl1r95OmlseJlYauKZBO6uijgYWQxUpjMZHQc0vDhNqGx-wF35fU-zAYd9Dg-NvkLemZ9poXzrftA_SejhbOggsQzfF0CEzY5mReyBtq5Z_gl0VrgM69rZu0fNtYWX4gNURMiyF_di4xso8jXdK" alt="Bridal makeup preview" class="w-11 h-11 rounded-lg object-cover shrink-0" data-stitch-original-src="3cf91f98ec73d7c5===../../images/pro_hm_about_makeup.jpg">
+                <div class="min-w-0">
+                  <p class="text-[13px] font-semibold text-ink group-hover:text-terracotta transition-colors">Service Overview</p>
+                  <p class="text-[12px] text-ink/65">Explore Bridal Makeup Packages</p>
+                </div>
+                <span class="ml-auto material-symbols-outlined text-[18px] text-terracotta">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Signature Hair Styling -->
+          <article class="reveal-up card-hover-lift rounded-xl border border-white bg-white p-2.5 grid grid-cols-12 gap-2.5 items-stretch">
+            <div class="col-span-7 overflow-hidden rounded-lg h-[360px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAR-EANXJbTsm_Z1BjJSEtBZRLwKilzEvwP5lznkbw0RxcJNHwF1Z3BXNj9Yc6a6rWljnNniaq9xlK-RhIHh1yg5OdcJmAt28zsPE-qwpN-qX_v6k2bAIx3JErRxGbpq9Vw7ojfXYpZSkT0R-fnfm2ChAQyNVocI2-CLHR4mPyHcM-7ldVufCjj1U8D1sEFO9Qwpo31eokR_pgK5xNAPJnTVfRrwcQHflpWcWBl5EYt2ouNV-gvLsV1fFkfdlU" alt="Signature Hair Styling blowout and waves" class="w-full h-full object-cover" data-stitch-original-src="f525992c55e39ed2===../../images/pro_hm_service_hair.jpg">
+            </div>
+            <div class="col-span-5 rounded-lg bg-cardgrey p-7 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[28px] font-medium text-ink">Signature Hair Styling</h3>
+                <p class="mt-2.5 text-[13.5px] leading-[1.6] text-ink/75">
+                  Contemporary updos, romantic waves, sleek buns, and voluminous blowouts tailored to complement your neckline, jewelry, and hair texture.
+                </p>
+                <div class="mt-5 pt-4 border-t border-borderlight">
+                  <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-ink/75 mb-3">Core Features</p>
+                  <div class="grid grid-cols-2 gap-y-2 gap-x-3 text-[13px] text-ink">
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Bridal Updos</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Hollywood Waves</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Hair Extensions</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Floral &amp; Pin Styling</span>
+                  </div>
+                </div>
+              </div>
+              <a href="#pricing" class="mt-5 pt-4 border-t border-borderlight flex items-center gap-3 group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYThF_GhZNtjAMkmcnOFpL8x2uANEstPz1Itl67SwqN4WTXu-vFLFmCgVAcw9JD5pjHuxObSkdG29TV0HOoQl9AMrF51Gr1KwOTTW1tSTvyS7tEXvrBBAHjQDz2KYiKFq8JG0AvbF97_qhl1MHeS1yKjaYwdK1xbyC-gidmOtd4p5rOMxQb6yRZDQFyjF1qYvhaE8kcW8rW4OzfYZ0m4ESJPq0m4MDacpxgTmrkD3n85jstSylweBkDarMe4s" alt="Hairstyling tools preview" class="w-11 h-11 rounded-lg object-cover shrink-0" data-stitch-original-src="9b57ce716a3fdfca===../../images/pro_hm_about_tools.jpg">
+                <div class="min-w-0">
+                  <p class="text-[13px] font-semibold text-ink group-hover:text-terracotta transition-colors">Service Overview</p>
+                  <p class="text-[12px] text-ink/65">Explore Hair Styling Packages</p>
+                </div>
+                <span class="ml-auto material-symbols-outlined text-[18px] text-terracotta">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Party & Editorial Glam -->
+          <article class="reveal-up card-hover-lift rounded-xl border border-white bg-white p-2.5 grid grid-cols-12 gap-2.5 items-stretch">
+            <div class="col-span-7 overflow-hidden rounded-lg h-[360px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC39mdwl7HAIWP70E4UYeg8SQi87X5kbFc1QWpDvcQaDndNnWTo7ctLQME52G0jwPiUfJ4M0YyaMKLcANk1_AI6OhiwEpHk5EXaFJSCgxB-8Hjm466hF_1H5wa0oMUD-6SqU9iZicNCzxDwcAO8MiyG8ggx6FZIbSVBPRsZAsCSVpmjrbmi304VgAnklcDTmGZ2HrpRieAS6k9dDWcffDuxbxrraXN-Ld7AkkVfmwHHe6CP3on1QdHRpx19BZMALrbVQQ" alt="Party and Editorial Glam makeup" class="w-full h-full object-cover" data-stitch-original-src="9917eda4bcbdf704===../../images/pro_hm_service_editorial.jpg">
+            </div>
+            <div class="col-span-5 rounded-lg bg-cardgrey p-7 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[28px] font-medium text-ink">Party &amp; Editorial Glam</h3>
+                <p class="mt-2.5 text-[13.5px] leading-[1.6] text-ink/75">
+                  Sophisticated, camera-ready makeup and hairstyling for engagements, receptions, red-carpet events, and fashion editorials.
+                </p>
+                <div class="mt-5 pt-4 border-t border-borderlight">
+                  <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-ink/75 mb-3">Core Features</p>
+                  <div class="grid grid-cols-2 gap-y-2 gap-x-3 text-[13px] text-ink">
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Soft Glam Eyes</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Dewy Glass Skin</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Glossy Lip Art</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-terracotta text-[11px]">★</span> Blowout &amp; Waves</span>
+                  </div>
+                </div>
+              </div>
+              <a href="#pricing" class="mt-5 pt-4 border-t border-borderlight flex items-center gap-3 group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBV9b9ANSn-gjmhNh57BIZdDZs93jY97NyzHpPkzDEN8F1TNywDFxn3GQURvmN3EBy6R90TXdTm4HSkNsaYWc4B4JpuGn6pdXbKqrHi85ml37xKKwEo-2JCYQAsP6xETuHWCmVGpOLA1ILpCpNGAzCt1VRwRo20SnVL3-s8e7jU2AHf1l-z3Rk6-2m2oP9vMFoQyuaSbj3xs5YAsWRro03eLrrQ7mamJrpPMJ3GFOUUcff1yazjnZRCy73_g_V7wswV-Q" alt="Editorial glam preview" class="w-11 h-11 rounded-lg object-cover shrink-0" data-stitch-original-src="2589efde25687495===../../images/pro_hm_process_skinprep.jpg">
+                <div class="min-w-0">
+                  <p class="text-[13px] font-semibold text-ink group-hover:text-terracotta transition-colors">Service Overview</p>
+                  <p class="text-[12px] text-ink/65">Explore Party &amp; Editorial Glam</p>
+                </div>
+                <span class="ml-auto material-symbols-outlined text-[18px] text-terracotta">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. SERVICE PRICING PLAN (White) ==================== -->
+    <section id="pricing" class="bg-white py-24">
+      <div class="max-w-[1100px] mx-auto px-4">
+        <div class="flex items-end justify-between border-b border-borderlight pb-8 reveal-up">
+          <span class="inline-flex items-center gap-2 bg-white border border-borderlight rounded-full px-4 py-1.5 font-serif text-[12px] uppercase tracking-[0.14em] text-ink">
+            <span class="text-terracotta text-[11px]">★</span>
+            <span>Service Pricing</span>
+          </span>
+          <h2 class="font-serif text-[42px] leading-none font-medium text-ink">
+            Service Pricing Plan
+          </h2>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 reveal-up reveal-delay-1" id="pricingList">
+          <!-- Row 01 -->
+          <div class="pricing-row relative rounded-xl border border-borderlight px-7 py-6 grid grid-cols-12 items-center cursor-pointer" data-pricing-row>
+            <span class="col-span-2 text-[14px] font-semibold pricing-muted text-ink/60 tabular-nums">(01)</span>
+            <div class="col-span-5">
+              <h3 class="font-serif text-[24px] font-medium">Signature Bridal Makeup &amp; Hair</h3>
+              <p class="mt-1 text-[13px] pricing-muted text-ink/70 text-balance">Skin prep, HD airbrush base, custom lashes, and luxury hairstyling.</p>
+            </div>
+            <div class="col-span-3 relative h-6">
+              <div class="pricing-floating-card absolute right-4 top-1/2 w-[125px] h-[148px] rounded-xl overflow-hidden border-2 border-white z-20">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDE1mBGrn_jIY_-1cLssZ2vCQed_h5mZiLJCUj_GQym9oxG9WnssX4MqI4GlC7iDLfBEnorOi_VMpqm7jhg_kNvuVCwfTvS2W44bJAKeOmTxY7HkdWKcKHt1N4uO6t6ztoIMDrAX7iLTPJKJ-9iYAQWScDYX9vyFYHQnJ4wNE7NOmpDmkuZBu4ZzKFkIG7X_I6JouubC2wEX-mVLOJmBi_q-JHJztyls7IpIkO1LBe0HB_088QI_i1p-ZXsSsuikNGbBA" alt="Signature Bridal look" class="w-full h-full object-cover" data-stitch-original-src="9ecda1a213e99efb===../../images/luminance_process_smile.jpg">
+              </div>
+            </div>
+            <div class="col-span-2 text-right font-serif text-[30px] font-semibold tabular-nums">₹18,000</div>
+          </div>
+
+          <!-- Row 02 (Active by default matching screenshot) -->
+          <div class="pricing-row is-active relative rounded-xl border border-borderlight px-7 py-6 grid grid-cols-12 items-center cursor-pointer" data-pricing-row>
+            <span class="col-span-2 text-[14px] font-semibold pricing-muted text-ink/60 tabular-nums">(02)</span>
+            <div class="col-span-5">
+              <h3 class="font-serif text-[24px] font-medium">Engagement &amp; Pre-Wedding Glam</h3>
+              <p class="mt-1 text-[13px] pricing-muted text-ink/70 text-balance">Camera-ready soft glam makeup, sculpted waves, and luminous finish.</p>
+            </div>
+            <div class="col-span-3 relative h-6">
+              <div class="pricing-floating-card absolute right-4 top-1/2 w-[125px] h-[148px] rounded-xl overflow-hidden border-2 border-white z-20">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5Tx4fRoxzi1R3BPd7O9P25vq-4nW16b8Ki3ZAA8XEYBCYCHi7RIO1EvhRh2ll--B2Ih4Pq_hoRQNKxns0HQ7CXed345NfxFp4W_XWG64z0Lq-TUbKeP4eZYTt25LaewnsasuiMN_WSahk63f5-9yZoxyQtQIksvanrzf8mdaEu12KHxNoBhIQYNxTZqPSPd426OZfjws_0AzD-T6Scasy9Uw7eaITRUvdWiSr15RugbsuCSKrZaX4TmB9RXBWQAw" alt="Engagement Bridal Glam" class="w-full h-full object-cover" data-stitch-original-src="54ffc1c9a4a3c1b3===../../images/pro_hm_service_bridal.jpg">
+              </div>
+            </div>
+            <div class="col-span-2 text-right font-serif text-[30px] font-semibold tabular-nums">₹15,000</div>
+          </div>
+
+          <!-- Row 03 -->
+          <div class="pricing-row relative rounded-xl border border-borderlight px-7 py-6 grid grid-cols-12 items-center cursor-pointer" data-pricing-row>
+            <span class="col-span-2 text-[14px] font-semibold pricing-muted text-ink/60 tabular-nums">(03)</span>
+            <div class="col-span-5">
+              <h3 class="font-serif text-[24px] font-medium">Editorial Hair &amp; Blowout Styling</h3>
+              <p class="mt-1 text-[13px] pricing-muted text-ink/70 text-balance">Voluminous blowout, sleek updo, or romantic waves with pin styling.</p>
+            </div>
+            <div class="col-span-3 relative h-6">
+              <div class="pricing-floating-card absolute right-4 top-1/2 w-[125px] h-[148px] rounded-xl overflow-hidden border-2 border-white z-20">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAR-EANXJbTsm_Z1BjJSEtBZRLwKilzEvwP5lznkbw0RxcJNHwF1Z3BXNj9Yc6a6rWljnNniaq9xlK-RhIHh1yg5OdcJmAt28zsPE-qwpN-qX_v6k2bAIx3JErRxGbpq9Vw7ojfXYpZSkT0R-fnfm2ChAQyNVocI2-CLHR4mPyHcM-7ldVufCjj1U8D1sEFO9Qwpo31eokR_pgK5xNAPJnTVfRrwcQHflpWcWBl5EYt2ouNV-gvLsV1fFkfdlU" alt="Editorial Hair Styling" class="w-full h-full object-cover" data-stitch-original-src="f525992c55e39ed2===../../images/pro_hm_service_hair.jpg">
+              </div>
+            </div>
+            <div class="col-span-2 text-right font-serif text-[30px] font-semibold tabular-nums">₹8,500</div>
+          </div>
+
+          <!-- Row 04 -->
+          <div class="pricing-row relative rounded-xl border border-borderlight px-7 py-6 grid grid-cols-12 items-center cursor-pointer" data-pricing-row>
+            <span class="col-span-2 text-[14px] font-semibold pricing-muted text-ink/60 tabular-nums">(04)</span>
+            <div class="col-span-5">
+              <h3 class="font-serif text-[24px] font-medium">Full Day Bridal &amp; Occasion Suite</h3>
+              <p class="mt-1 text-[13px] pricing-muted text-ink/70 text-balance">Complete studio pampering, touch-up kit, and custom look transitions.</p>
+            </div>
+            <div class="col-span-3 relative h-6">
+              <div class="pricing-floating-card absolute right-4 top-1/2 w-[125px] h-[148px] rounded-xl overflow-hidden border-2 border-white z-20">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC39mdwl7HAIWP70E4UYeg8SQi87X5kbFc1QWpDvcQaDndNnWTo7ctLQME52G0jwPiUfJ4M0YyaMKLcANk1_AI6OhiwEpHk5EXaFJSCgxB-8Hjm466hF_1H5wa0oMUD-6SqU9iZicNCzxDwcAO8MiyG8ggx6FZIbSVBPRsZAsCSVpmjrbmi304VgAnklcDTmGZ2HrpRieAS6k9dDWcffDuxbxrraXN-Ld7AkkVfmwHHe6CP3on1QdHRpx19BZMALrbVQQ" alt="Full Day Occasion Suite" class="w-full h-full object-cover" data-stitch-original-src="9917eda4bcbdf704===../../images/pro_hm_service_editorial.jpg">
+              </div>
+            </div>
+            <div class="col-span-2 text-right font-serif text-[30px] font-semibold tabular-nums">₹28,000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. TESTIMONIAL (White) ==================== -->
+    <section id="testimonials" class="bg-white py-20">
+      <div class="max-w-[1100px] mx-auto px-4">
+        <div class="text-center max-w-[560px] mx-auto reveal-up">
+          <span class="inline-flex items-center gap-2 bg-white border border-borderlight rounded-full px-4 py-1.5 font-serif text-[12px] uppercase tracking-[0.14em] text-ink">
+            <span class="text-terracotta text-[11px]">★</span>
+            <span>Testimonial</span>
+          </span>
+          <h2 class="mt-4 font-serif text-[42px] leading-[1.18] font-medium text-ink">
+            What Our Client Say
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-12 gap-4 items-stretch reveal-up reveal-delay-1">
+          <!-- Left Column: 2 Blush Review Cards -->
+          <div class="col-span-4 flex flex-col gap-4">
+            <article class="flex-1 rounded-xl bg-blush border border-borderlight p-6 flex flex-col justify-between card-hover-lift">
+              <p class="text-[14px] leading-[1.65] text-ink/85">
+                “Deepak Raj made my wedding morning feel so calm and effortless. My skin looked luminous in every photo, and my updo stayed flawless until midnight.”
+              </p>
+              <div class="mt-6 flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrACijs8573QijsM9gC5lAhPM93EZs97BYGRPa3mr1nv6G2n1odeYNhBYTy-dAWlhGS21PmloQ3O9FQH7WIRhzdkHHlyRBloOf-CVL1Av_HiNcMhTmFrqTXH3Tf37jeZ3xPTvGDJF9kO7nCp97h6nkZQr5RjQSfwxIKf-2Y7L7xCAylYTh32e7ELqvHPpinPfKOxxede9EHi5WzfhKLtDEAABBJmmc_kL4fhwJTQzzJRlMvAocJ5P7WD9fnGtA" alt="Ananya Verma" class="w-10 h-10 rounded-full object-cover border border-white" data-stitch-original-src="335c553f32f38285===../../images/luminance_avatar_1.jpg">
+                <div>
+                  <p class="font-serif text-[15px] font-semibold text-ink">Ananya Verma</p>
+                  <p class="text-[12px] text-ink/65">Bridal Client</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="flex-1 rounded-xl bg-blush border border-borderlight p-6 flex flex-col justify-between card-hover-lift">
+              <p class="text-[14px] leading-[1.65] text-ink/85">
+                “The skin prep and soft glam makeup gave me an instant lit-from-within glow without any heaviness. Truly the finest beauty studio in town.”
+              </p>
+              <div class="mt-6 flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuZm9Qx9hjkWCorKBhgzqAt2jUWNW00D_jF69fxpn-X6XDJGm56IqVNyN9F3ueuebfgxoLNAMU6wlaftpWobbNEi3EbOn80W_IRBTzUOcYsbRqJIeyiuTbE4ojMNqV-vrqOyrOnZfifctY-EwVkquaR9V95p2QIka4n160Tgl6izOg8ZXc4Kq8JleinAVuapTbSTK9sBlIIQ7yiwzYx0-b_aQVE0PBW5iBWiL9FybRWymw3ZB6hRho0C290JU" alt="Meera Kapoor" class="w-10 h-10 rounded-full object-cover border border-white" data-stitch-original-src="48359a88200efde3===../../images/luminance_avatar_2.jpg">
+                <div>
+                  <p class="font-serif text-[15px] font-semibold text-ink">Meera Kapoor</p>
+                  <p class="text-[12px] text-ink/65">Editorial Shoot</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Middle Column: Tall Central Portrait with 5-Star Pill Top-Left -->
+          <div class="col-span-4 relative rounded-xl overflow-hidden border border-borderlight min-h-[450px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNkI_1ZdS_r7br1vgSU0OcR8jFsroT4XTU1npsEofHMbD8BlcmkXZ0e_BV38mKj3SyrFvyUeib_fLMbORlWfzXdM1hKo8aInaQzrVjC3FHYGWxODrooEFl-F4GKoD-PkO7QgoUVWSDfutyz-PCBQM9hO71JAfs6M18sro9U8yhp3y77If5Ft9HdbTYu1IT1J63M7sXe4mb_HuA-uvSXoiIsHJW3LkN1klTDnqS-Yrk9jvMoBJf8QG0k8wYVF-RbHFYQRpcIOI" alt="Radiant bride with soft peach makeup and waves" class="w-full h-full object-cover" data-stitch-original-src="d775d164997cb751===../../images/pro_hm_testimonial_portrait.jpg">
+            <div class="absolute top-4 left-4 bg-white/95 border border-borderlight rounded-full px-3.5 py-1.5 inline-flex items-center gap-1.5">
+              <span class="text-terracotta text-[13px] tracking-tight">★★★★★</span>
+              <span class="text-[12px] font-semibold text-ink tabular-nums">5.0</span>
+            </div>
+          </div>
+
+          <!-- Right Column: 2 Blush Review Cards -->
+          <div class="col-span-4 flex flex-col gap-4">
+            <article class="flex-1 rounded-xl bg-blush border border-borderlight p-6 flex flex-col justify-between card-hover-lift">
+              <p class="text-[14px] leading-[1.65] text-ink/85">
+                “From the initial consultation to the final glossy lip touch-up, every detail felt bespoke. I felt completely understood and pampered.”
+              </p>
+              <div class="mt-6 flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBF0TFmtHkg84ecoINdTIwow1cNAHMOXJfAL13CQoISBtqYGWdD0IjviOSk-yTLu4fxYyaHfFzb6ahbf8GVW6-eQlYmmRcialk7XzIbB8EiwNa9y2BM4zF1ZE_qBYb-WnFo02kXLZRq1ABaLpjGd83OLUJ8GazIF8im2UyyX0NXP5yVTNzHcZnVwlCdjJnl0hjPcIOasrtpK0lUpnlvZbZvNa6_tv1M26JerWTiMm9JQKfyT0cRfIIx53blU_4" alt="Riya Malhotra" class="w-10 h-10 rounded-full object-cover border border-white" data-stitch-original-src="274fe2404149b660===../../images/luminance_avatar_3.jpg">
+                <div>
+                  <p class="font-serif text-[15px] font-semibold text-ink">Riya Malhotra</p>
+                  <p class="text-[12px] text-ink/65">Engagement Glam</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="flex-1 rounded-xl bg-blush border border-borderlight p-6 flex flex-col justify-between card-hover-lift">
+              <p class="text-[14px] leading-[1.65] text-ink/85">
+                “The bridal updo and reception look transition was effortless. Warm, hygienic, and genuinely luxurious from start to finish.”
+              </p>
+              <div class="mt-6 flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBF-zSl_u8meWLJJZYDGv9ZiP_kDh9G_r8A4IwEMAWt1wI8zr0V7k1LPoMl8NnC-AmOELU-WpB1fmGnlAhkZAVWg7e69IWJDwqIbTsTrm81STVKwbYQvJA7fQa1-9twP1-4ohz_JzWbCtOhBs_3_XCyFIfrzTcQ6QA8wc8RoyvlbN-ok6ClKSdteL6QxY4qGTclghap4_x5oACe2VT0A87WAddz5fS4lhFVgyR-PV9IlSood5uKv7UQpmR9nP0" alt="Sanya Oberoi" class="w-10 h-10 rounded-full object-cover border border-white" data-stitch-original-src="d2b50e9d883c0ca1===../../images/luminance_avatar_4.jpg">
+                <div>
+                  <p class="font-serif text-[15px] font-semibold text-ink">Sanya Oberoi</p>
+                  <p class="text-[12px] text-ink/65">Reception Look</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07. FAQ (White) ==================== -->
+    <section id="faq" class="bg-white py-24">
+      <div class="max-w-[1100px] mx-auto px-4">
+        <div class="text-center max-w-[580px] mx-auto">
+          <span class="inline-flex items-center gap-2 bg-white border border-borderlight rounded-full px-4 py-1.5 font-serif text-[12px] uppercase tracking-[0.14em] text-ink">
+            <span class="text-terracotta text-[11px]">★</span>
+            <span>FAQ</span>
+          </span>
+          <h2 class="mt-4 font-serif text-[42px] leading-[1.18] font-medium text-ink">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-12 gap-8 items-start">
+          <!-- Left 40% (5 cols): Photo + Serif Heading + Contact Us Button -->
+          <div class="col-span-5">
+            <div class="rounded-[12px] overflow-hidden border border-borderlight h-[330px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNGBqtQmAleqTTACk8-dlC627GvOoyAcNntR62LfdmqSSaFFnDVHbC3G31Z4QaRqxWVHQs2eFPnTK5NyBD6Y_uml6saBOe0M1eT8Sy4vKyO0GvUo3p6oYFxENkQsVncpNH6t26tSDep3DXXjG9XHs_SUwILEp6k2YRXcpMZSwylcHpcNpi2Dr5w6q3kzO6d9UeweqkFUWFbDvPrhELLmPp4TWOQbAP10mZQ9-CihOjx25PD-m3M-vPs7S6RjY3" alt="Deepak Raj studio preparation" class="w-full h-full object-cover" data-stitch-original-src="08d0bef4782ea629===../../images/luminance_faq_photo.jpg">
+            </div>
+            <h3 class="mt-6 font-serif text-[28px] leading-[1.25] font-medium text-ink">
+              Do You Have Any Questions?
+            </h3>
+            <p class="mt-2 text-[13.5px] leading-[1.6] text-ink/75">
+              Reach out to our studio concierge for bespoke bridal timelines, skin prep advice, or group bookings.
+            </p>
+            <a href="#footer-contact" class="btn-terracotta mt-5 inline-flex items-center gap-3 rounded-[8px] pl-5 pr-2 py-2 text-white text-[13px] font-semibold">
+              <span>Contact Us</span>
+              <span class="w-7 h-7 rounded-[6px] bg-white text-terracotta flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Right 60% (7 cols): 6 Bordered Accordion Rows, First Open -->
+          <div class="col-span-7 flex flex-col gap-3" id="faqAccordion">
+            <!-- FAQ 1 (Open) -->
+            <div class="faq-item is-open rounded-[12px] border border-borderlight bg-white px-6 py-4">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="true">
+                <span class="font-serif text-[19px] font-medium text-ink">How far in advance should I book my appointment?</span>
+                <span class="faq-icon w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-[18px] font-medium">−</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pt-3 text-[13.5px] leading-[1.65] text-ink/75">
+                    For bridal makeup and full wedding hairstyling, we recommend reserving 3 to 6 months ahead. For party looks, editorial shoots, and hairstyling, booking 1 to 2 weeks in advance ensures your preferred slot.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item rounded-[12px] border border-borderlight bg-white px-6 py-4">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+                <span class="font-serif text-[19px] font-medium text-ink">Do you offer a bridal makeup and hair trial before the wedding?</span>
+                <span class="faq-icon w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-[18px] font-medium">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pt-3 text-[13.5px] leading-[1.65] text-ink/75">
+                    Yes. Every bridal package includes an optional studio trial 3 to 4 weeks prior, where we test undertones, lash placement, and hair structure alongside your outfit and jewelry.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item rounded-[12px] border border-borderlight bg-white px-6 py-4">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+                <span class="font-serif text-[19px] font-medium text-ink">Is home service or on-location venue travel available?</span>
+                <span class="faq-icon w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-[18px] font-medium">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pt-3 text-[13.5px] leading-[1.65] text-ink/75">
+                    Absolutely. Deepak Raj and our senior styling team travel to hotels, destination venues, and private residences with portable studio lighting and full hygiene kits.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item rounded-[12px] border border-borderlight bg-white px-6 py-4">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+                <span class="font-serif text-[19px] font-medium text-ink">Which skincare and makeup products do you use?</span>
+                <span class="faq-icon w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-[18px] font-medium">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pt-3 text-[13.5px] leading-[1.65] text-ink/75">
+                    We work exclusively with dermatologist-tested luxury brands including Dior, Charlotte Tilbury, NARS, Giorgio Armani, and botanical K-beauty barrier serums suited for sensitive skin.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item rounded-[12px] border border-borderlight bg-white px-6 py-4">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+                <span class="font-serif text-[19px] font-medium text-ink">What payment methods and booking deposits are required?</span>
+                <span class="faq-icon w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-[18px] font-medium">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pt-3 text-[13.5px] leading-[1.65] text-ink/75">
+                    A 30% booking deposit secures your date via bank transfer, UPI, or major credit cards. The remaining balance is settled on the day of your session.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item rounded-[12px] border border-borderlight bg-white px-6 py-4">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+                <span class="font-serif text-[19px] font-medium text-ink">What is your cancellation and rescheduling policy?</span>
+                <span class="faq-icon w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 text-[18px] font-medium">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pt-3 text-[13.5px] leading-[1.65] text-ink/75">
+                    Dates may be rescheduled once at no extra charge with at least 14 days’ notice, subject to studio availability. Cancellations within 7 days forfeit the initial deposit.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08. GALLERY (White) ==================== -->
+    <section id="gallery" class="bg-white pb-24 pt-6">
+      <div class="max-w-[1100px] mx-auto px-4 reveal-up">
+        <!-- Row 1: 3 Rounded Photos, First One Widest (6 + 3 + 3), 8px Gap -->
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-6 h-[270px] overflow-hidden rounded-xl border border-borderlight">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqqytvAJcC40wxgZBEKPFVEOZJMlOHoHs-o8FlBAxygfx1ven2C-4A7X-S0i8cTMHubRH-AGlgSgjkyOATWqGhrIGG7lZEuIogjCyVcXnqODJLb4QYN17Uz7eVOaHmfb0E-DCJFqZo5aE-wm1YWkMt2s4QuJ3143Qq_KKmKYD-zrxn9W0VBhtuJ60SxVnRAqP0JYcYkEI9kDo-Oc7dK9tIxGldPUd2pjYjB6YYQmiROX6ieUvchXhlYDQ" alt="Luxury hair and makeup vanity station" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500" data-stitch-original-src="621e0faac71f6483===../../images/pro_hm_gallery_1.jpg">
+          </div>
+          <div class="col-span-3 h-[270px] overflow-hidden rounded-xl border border-borderlight">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYThF_GhZNtjAMkmcnOFpL8x2uANEstPz1Itl67SwqN4WTXu-vFLFmCgVAcw9JD5pjHuxObSkdG29TV0HOoQl9AMrF51Gr1KwOTTW1tSTvyS7tEXvrBBAHjQDz2KYiKFq8JG0AvbF97_qhl1MHeS1yKjaYwdK1xbyC-gidmOtd4p5rOMxQb6yRZDQFyjF1qYvhaE8kcW8rW4OzfYZ0m4ESJPq0m4MDacpxgTmrkD3n85jstSylweBkDarMe4s" alt="Luxury makeup brushes and hairstyling tools" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500" data-stitch-original-src="9b57ce716a3fdfca===../../images/pro_hm_about_tools.jpg">
+          </div>
+          <div class="col-span-3 h-[270px] overflow-hidden rounded-xl border border-borderlight">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5gC4K8IAubH713CDZMvrHXoBDWUkfOymxTzzpQXowhy5LT1RRlbBNHMkpnxlZj7UwbpAS5W8GqiztUeb6mOT1fv5gznKjTaC8lp9uWT8eiOl1r95OmlseJlYauKZBO6uijgYWQxUpjMZHQc0vDhNqGx-wF35fU-zAYd9Dg-NvkLemZ9poXzrftA_SejhbOggsQzfF0CEzY5mReyBtq5Z_gl0VrgM69rZu0fNtYWX4gNURMiyF_di4xso8jXdK" alt="Luminous blush makeup artistry" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500" data-stitch-original-src="3cf91f98ec73d7c5===../../images/pro_hm_about_makeup.jpg">
+          </div>
+        </div>
+
+        <!-- Row 2: 2 Rounded Photos, Second One Much Wider (4 + 8), 8px Gap -->
+        <div class="mt-2 grid grid-cols-12 gap-2">
+          <div class="col-span-4 h-[270px] overflow-hidden rounded-xl border border-borderlight">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdfv51Muc7g4e96sH3OlqOXjRQjpkL_os0ahmJfIzOdiJ1lr99aJgQt4wdFAVBoHCb7YQg8rcMIkkajebxI29ExtBjjn9zs71Lja4ttoUwjrCeHLpQGVDpml48apAbipz04_-B1FW980ZUyRXk2ZinUvH-o6Khit9-4G5q1dx-NjkrRRNp4dd1LEFn1tKvM2dZbUDsV6M-rM1a5UOhs7EHD2bvEW9RRB-WLlBQ2o0fFpsyYzlox8sQJHsq-GkXneUgSFo" alt="Romantic bridal hairstyling updo" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500" data-stitch-original-src="6ce3966efbeee78d===../../images/pro_hm_process_hairstyle.jpg">
+          </div>
+          <div class="col-span-8 h-[270px] overflow-hidden rounded-xl border border-borderlight">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcspdtPcZdjtB4oHbVlGnxk_7rEPM50lIuLqVCdLi7PLnYNwqc-4u_65M14ZCanQDqcXKnGX6IY-k_iTV5ZozjGiLogrF9EwONNzFWAEguaOA-Fvegkrk2Dwi9yRbgvseItRdNOgRG0RVqMoWzq6XmbxtLe9xLi0mdFaiV37Of1wlbs7K2XRMddg-6pxbeaXROYoFeWs6vJs6Y58jxWr80mK6_oiy1qkpYIM8zsBcF3MOtR40calpI0LkG" alt="Luxury bridal beauty lounge and dressing suite" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500" data-stitch-original-src="daa139147b0b1e7e===../../images/pro_hm_gallery_2.jpg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 09. FOOTER (#1C1C1C) ==================== -->
+    <footer id="footer-contact" class="bg-footerbg text-white pt-20 pb-8">
+      <div class="max-w-[1100px] mx-auto px-4">
+        <!-- 4 Columns -->
+        <div class="grid grid-cols-12 gap-8 pb-16 border-b border-white/15">
+          <!-- Col 1: Newsletter -->
+          <div class="col-span-5 pr-6">
+            <h3 class="font-serif text-[26px] leading-[1.25] font-normal text-white">
+              Subscribe to our newsletter.
+            </h3>
+            <form id="newsletterForm" class="mt-5 flex items-center gap-2">
+              <input type="email" required placeholder="Enter your email address" aria-label="Email address" class="flex-1 rounded-full bg-white/10 border border-white/20 px-5 py-2.5 text-[13px] text-white placeholder:text-white/55 focus:outline-none focus:border-peach focus-visible:ring-2 focus-visible:ring-peach">
+              <button type="submit" class="btn-terracotta rounded-full px-5 py-2.5 text-[13px] font-semibold text-white shrink-0">
+                Subscribe Now
+              </button>
+            </form>
+            <p id="newsletterFeedback" class="mt-2.5 text-[12px] text-peach hidden">
+              Thank you for subscribing to Deepak Raj studio updates.
+            </p>
+          </div>
+
+          <!-- Col 2: Quick Links -->
+          <div class="col-span-2">
+            <h4 class="text-[13px] font-semibold uppercase tracking-[0.1em] text-white/60 mb-4">Quick Links</h4>
+            <ul class="space-y-2.5 text-[13.5px] text-white/85">
+              <li><a href="#home" class="hover:text-peach transition-colors">Home</a></li>
+              <li><a href="#about" class="hover:text-peach transition-colors">About Us</a></li>
+              <li><a href="#services" class="hover:text-peach transition-colors">Services</a></li>
+              <li><a href="#gallery" class="hover:text-peach transition-colors">Blog</a></li>
+              <li><a href="#footer-contact" class="hover:text-peach transition-colors">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Utility Pages -->
+          <div class="col-span-2">
+            <h4 class="text-[13px] font-semibold uppercase tracking-[0.1em] text-white/60 mb-4">Utility Pages</h4>
+            <ul class="space-y-2.5 text-[13.5px] text-white/85">
+              <li><a href="#about" class="hover:text-peach transition-colors">Career</a></li>
+              <li><a href="#pricing" class="hover:text-peach transition-colors">Licence</a></li>
+              <li><a href="#faq" class="hover:text-peach transition-colors">Password</a></li>
+              <li><a href="#home" class="hover:text-peach transition-colors">404</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Working Time -->
+          <div class="col-span-3">
+            <h4 class="text-[13px] font-semibold uppercase tracking-[0.1em] text-white/60 mb-4">Working Time</h4>
+            <ul class="space-y-2 text-[13px] text-white/85 tabular-nums">
+              <li>Mon 10:00 - Fri 10 Pm</li>
+              <li>Tue 10:00 - Fri 10 Pm</li>
+              <li>Wed 10:00 - Fri 10 Pm</li>
+              <li>Thu 10:00 - Fri 10 Pm</li>
+              <li>Fri 10:00 - Sat 10 Pm</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Giant White Serif Brand Name Across Full Width -->
+        <div class="py-12 text-center select-none">
+          <p class="font-display font-semibold text-white text-[122px] leading-[0.86] tracking-[0.02em] uppercase">
+            DEEPAK RAJ
+          </p>
+          <p class="mt-3 font-display text-white/75 text-[15px] tracking-[0.46em] uppercase font-semibold">
+            HAIR &amp; MAKEUP
+          </p>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="pt-6 border-t border-white/15 flex items-center justify-between text-[12.5px] text-white/65">
+          <p>© Copyright 2026 DEEPAK RAJ HAIR &amp; MAKEUP</p>
+          <div class="flex items-center gap-6">
+            <a href="#faq" class="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#faq" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Studio Film Modal (from About Play Button) -->
+  <div id="videoModal" class="fixed inset-0 z-50 bg-ink/75 backdrop-blur-sm hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="bg-white rounded-[12px] border border-borderlight max-w-[680px] w-full overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderlight">
+        <h3 id="videoModalTitle" class="font-serif text-[20px] font-medium text-ink">Inside Deepak Raj Studio</h3>
+        <button type="button" id="closeVideoBtn" aria-label="Close modal" class="w-8 h-8 rounded-full border border-borderlight flex items-center justify-center text-ink hover:bg-blush">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="relative rounded-lg overflow-hidden h-[340px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwe8IeZtcF7kyJU-llZf_ks0aEhmpRTnXnenGobgyZzeacK4DT64Wsa_XGofSTWdIS51kflC4EW-07asQJEPZrQdMo49VZpKb1SEeiysbiohewkly-zf-aMxzG36hDm443Eud8TMBAuUjOLQ-_oYs9E5U9OTb_9nPC3HPUAy6AqtWnNiV96UlcQlZ2lKG4DmdYMJQgISxicW0LIiqDxUFdG-p6Llj8r0EUykYgIKrptzXu_7Icm2lZ8VqV-fQ" alt="Studio walkthrough preview" class="w-full h-full object-cover" data-stitch-original-src="0e0185ec41b37881===../../images/pro_hm_about_studio.jpg">
+          <div class="absolute inset-0 bg-ink/30 flex flex-col items-center justify-center text-white text-center px-6">
+            <span class="font-serif text-[26px]">Luxury Bridal Hair &amp; Makeup Studio</span>
+            <p class="mt-2 text-[13.5px] text-white/90 max-w-[420px]">
+              Private vanity suites, curated luxury cosmetics, and bespoke bridal artistry crafted for unhurried preparation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scroll-reveal animations
+    const revealEls = document.querySelectorAll('.reveal-up');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Pricing row active toggle on click or hover
+    const pricingRows = document.querySelectorAll('[data-pricing-row]');
+    pricingRows.forEach((row) => {
+      const activate = () => {
+        pricingRows.forEach((r) => r.classList.remove('is-active'));
+        row.classList.add('is-active');
+      };
+      row.addEventListener('mouseenter', activate);
+      row.addEventListener('click', activate);
+    });
+
+    // FAQ accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const trigger = item.querySelector('.faq-trigger');
+      const icon = item.querySelector('.faq-icon');
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+        faqItems.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-icon').innerHTML = '+';
+        });
+        if (!isOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          icon.innerHTML = '&minus;';
+        }
+      });
+    });
+
+    // Studio video modal
+    const videoModal = document.getElementById('videoModal');
+    const openVideoBtn = document.getElementById('openVideoBtn');
+    const closeVideoBtn = document.getElementById('closeVideoBtn');
+    if (openVideoBtn && videoModal && closeVideoBtn) {
+      openVideoBtn.addEventListener('click', () => {
+        videoModal.classList.remove('hidden');
+        videoModal.classList.add('flex');
+      });
+      closeVideoBtn.addEventListener('click', () => {
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+      });
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) {
+          videoModal.classList.add('hidden');
+          videoModal.classList.remove('flex');
+        }
+      });
+    }
+
+    // Newsletter subscription feedback
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterFeedback = document.getElementById('newsletterFeedback');
+    if (newsletterForm && newsletterFeedback) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        newsletterFeedback.classList.remove('hidden');
+        newsletterForm.reset();
+      });
+    }
+  </script>
+
+
+</body></html>

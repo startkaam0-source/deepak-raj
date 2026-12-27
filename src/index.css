@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --color-peach: #F6A783;
+  --color-terracotta: #D9825B;
+  --color-pricing: #E4885A;
+  --color-blush: #FBF4F2;
+  --color-cardgrey: #F3F2F2;
+  --color-ink: #2B2B3A;
+  --color-footerbg: #1C1C1C;
+  --color-borderlight: #E7E1DE;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Open Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Open Sans", system-ui, sans-serif;
+    color: #2B2B3A;
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+  }
+}
+
+.hero-bg {
+  background:
+    radial-gradient(ellipse 64% 58% at 50% 24%, #FFFFFF 36%, rgba(255, 255, 255, 0) 78%),
+    radial-gradient(ellipse 115% 88% at 50% 100%, #F6A783 0%, #F8B99B 45%, #FDECE4 82%, #FFFFFF 100%);
+}
+
+.hero-portrait-mask {
+  -webkit-mask-image:
+    radial-gradient(ellipse 66% 74% at 50% 52%, #000000 56%, rgba(0, 0, 0, 0.85) 72%, rgba(0, 0, 0, 0) 97%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 8%, #000000 18%, #000000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 66% 74% at 50% 52%, #000000 56%, rgba(0, 0, 0, 0.85) 72%, rgba(0, 0, 0, 0) 97%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 8%, #000000 18%, #000000 100%);
+  mask-composite: intersect;
+}
+
+.btn-terracotta {
+  background: linear-gradient(135deg, #D9825B 0%, #E4885A 100%);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.btn-terracotta:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}
+
+.btn-terracotta:active {
+  transform: translateY(0px);
+}
+
+.glass-stat-card {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.pricing-row {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.pricing-row.is-active {
+  background-color: #E4885A;
+  color: #FFFFFF;
+  border-color: #E4885A;
+}
+
+.pricing-row.is-active .pricing-muted {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pricing-row.is-active .pricing-floating-card {
+  opacity: 1;
+  transform: translateY(-50%) rotate(-6deg) scale(1);
+  pointer-events: auto;
+}
+
+.pricing-floating-card {
+  opacity: 0;
+  transform: translateY(-50%) rotate(-2deg) scale(0.92);
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.is-open .faq-body {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.float-subtle {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-up.is-visible {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-delay-1.is-visible {
+  animation-delay: 0.08s;
+}
+
+.reveal-delay-2.is-visible {
+  animation-delay: 0.16s;
+}
+
+.reveal-delay-3.is-visible {
+  animation-delay: 0.24s;
+}
+
+.card-hover-lift {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-subtle,
+  .hero-enter,
+  .hero-enter-delay,
+  .reveal-up.is-visible {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+  }
+}
